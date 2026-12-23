@@ -1,0 +1,382 @@
+:root{
+    --gold:#d4af37;
+    --gold-bright:#ffd700;
+    --gold-dim:#9a7d1f;
+    --black-bg:#080a0e;
+    --black-panel:#0c1118;
+    --black-panel-2:#0a0e14;
+    --white:#f5f5f5;
+    --neon-pink:#ff2d78;
+    --neon-cyan:#00bfff;
+    --neon-green:#39ff88;
+    --red:#e0263f;
+    --line:#1b2a3a;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Pretendard','Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+html,body{width:100%;height:100%;min-height:100%;}
+body{
+    background:#05080c;
+    color:var(--white);
+    overflow:hidden;
+    position:relative;
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background:radial-gradient(circle at 50% 35%,rgba(20,34,48,.2),transparent 42%);
+}
+
+button{border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:all .18s ease}
+button:disabled{opacity:.38;cursor:not-allowed}
+
+.game-container{
+    position:relative;
+    z-index:1;
+    width:100%;
+    height:100vh;
+    min-height:700px;
+    background:#05080c;
+    overflow:hidden;
+}
+
+/* Header / logo */
+.title-row{
+    height:80px;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-bottom:1px solid #1c3448;
+    background:linear-gradient(180deg,#0b1016 0%,#070b10 100%);
+}
+.brand{display:flex;align-items:center;gap:24px;line-height:1}
+.brand-logo{
+    font-size:38px;
+    font-weight:900;
+    letter-spacing:-1px;
+    color:#f2f2f2;
+}
+.brand-byline{
+    font-size:18px;
+    font-weight:800;
+    color:#f2f2f2;
+    line-height:1.08;
+    text-align:left;
+}
+
+.game-content{
+    width:100%;
+    height:calc(100vh - 80px);
+    display:flex;
+    flex-direction:column;
+}
+
+/* Card occupies the upper center of the screen. */
+.card-stage{
+    height:450px;
+    min-height:430px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.card-area{
+    perspective:1000px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+.card-area::after{
+    content:"";
+    position:absolute;
+    top:-12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:230px;
+    height:330px;
+    border-radius:18px;
+    background:radial-gradient(circle,rgba(0,180,255,.12) 0%,transparent 68%);
+    filter:blur(10px);
+    pointer-events:none;
+    z-index:-1;
+}
+.card{
+    width:254px;
+    height:362px;
+    background:linear-gradient(160deg,#fffdf6 0%,#f0ead7 100%);
+    border-radius:16px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.45) inset,0 16px 32px rgba(0,0,0,.6);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:18px;
+    position:relative;
+    font-weight:bold;
+    user-select:none;
+    transform-style:preserve-3d;
+    transition:transform .25s cubic-bezier(.4,.2,.2,1),opacity .25s ease;
+}
+.card.flip{transform:rotateY(90deg) scale(.85);opacity:.2}
+.card.red{color:#161616}
+.card.black{color:#141414}
+.card-corner{display:flex;flex-direction:column;align-items:center;font-size:28px;line-height:.94}
+.card-corner.bottom{transform:rotate(180deg)}
+.card-center-suit{font-size:82px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* Bottom control area: balanced desktop layout */
+.control-grid{
+    width:calc(100% - 88px);
+    margin:10px auto 0;
+    display:grid;
+    grid-template-columns:minmax(520px,1.30fr) minmax(420px,1fr) minmax(290px,.60fr);
+    grid-template-rows:auto auto;
+    column-gap:10px;
+    row-gap:12px;
+    align-items:start;
+}
+.left-controls{display:contents}
+
+.game-actions{
+    grid-column:1;
+    grid-row:1;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    width:100%;
+}
+.game-actions .btn-guess{
+    min-height:67px;
+    padding:8px 8px;
+    font-size:18px;
+}
+.btn-guess{
+    color:#f3f3f3;
+    border:2px solid var(--gold);
+    background:#0b0e13;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+.btn-guess:hover:not(:disabled){background:#131a23;border-color:#ffd700;transform:translateY(-1px)}
+.game-actions .mult-tag{display:block;margin-top:6px;font-size:12px;color:var(--gold-bright);opacity:1}
+.game-actions .btn-skip{border-color:#00a9e8}
+.game-actions .btn-skip .mult-tag{color:#ffd700}
+
+.dashboard{
+    grid-column:2;
+    grid-row:1;
+    height:67px;
+    border:1px solid #162638;
+    border-radius:13px;
+    background:linear-gradient(180deg,#090d12,#070a0e);
+    display:flex;
+    align-items:center;
+    justify-content:space-evenly;
+    padding:7px 14px;
+    box-shadow:0 4px 16px rgba(0,0,0,.25);
+}
+.dash-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.dash-label{font-size:13px;color:#9a9da4;margin-bottom:4px;letter-spacing:.2px;white-space:nowrap}
+.dash-value{font-size:21px;font-weight:900;color:#f5f5f5;white-space:nowrap}
+.dash-value.highlight{color:var(--gold-bright)}
+.dash-divider{width:1px;height:38px;background:#1d2b3a;flex:0 0 auto}
+
+.panel-right{
+    grid-column:3;
+    grid-row:1 / span 2;
+    min-height:296px;
+    padding:10px 14px 12px;
+    border:1px solid #172638;
+    border-radius:15px;
+    background:rgba(6,10,15,.78);
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+.betting-section{margin:0}
+.bet-summary{
+    height:54px;
+    border:2px solid var(--gold);
+    border-radius:12px;
+    background:#0b0e13;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#b9bbc1;
+    font-size:14px;
+}
+.bet-summary strong{color:var(--gold-bright);font-size:28px;margin:0 4px}
+.bet-summary span{color:#aaaeb5}
+.betting-actions{display:flex;gap:10px;margin-top:12px}
+.betting-actions button{flex:1;min-height:59px}
+.btn-clear-bet{
+    background:#18202b;
+    color:#d6d9df;
+    border:1px solid #30445a;
+    padding:10px 12px;
+    font-size:14px;
+}
+.btn-clear-bet:hover:not(:disabled){border-color:#6f8ba6;background:#202b38}
+.btn-start{
+    background:#ffd400;
+    color:#161200;
+    padding:10px 12px;
+    font-size:17px;
+    box-shadow:0 3px 10px rgba(255,212,0,.18);
+}
+.btn-start:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+.btn-cashout{
+    width:100%;
+    min-height:134px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px;
+    background:#00b95d;
+    color:#fdfffe;
+    font-size:20px;
+    border-radius:12px;
+}
+.btn-cashout:hover:not(:disabled){filter:brightness(1.06);box-shadow:0 0 18px rgba(57,255,136,.25)}
+
+/* Chip betting: visually centered beneath the controls + dashboard. */
+.chip-bar{
+    grid-column:1 / 3;
+    grid-row:2;
+    justify-self:center;
+    margin-top:0;
+    width:58%;
+    min-height:267px;
+    padding:15px 20px 16px;
+    background:linear-gradient(180deg,#0a0f15 0%,#070b10 100%);
+    border:1px solid #203248;
+    border-radius:14px;
+    box-shadow:0 0 18px rgba(0,0,0,.24) inset;
+}
+.chip-bar-title{
+    font-size:16px;
+    color:var(--gold-bright);
+    letter-spacing:1.5px;
+    font-weight:900;
+    margin-bottom:11px;
+    text-align:center;
+}
+.chip-tray{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    min-height:74px;
+}
+.chip{
+    width:74px;
+    height:74px;
+    border-radius:50%;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+    color:#fff;
+    border:4px dashed rgba(255,255,255,.88);
+    box-shadow:0 5px 12px rgba(0,0,0,.55),0 0 0 3px rgba(0,0,0,.4) inset;
+    text-shadow:0 1px 2px rgba(0,0,0,.75);
+}
+.chip::after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.45);border-radius:50%}
+.chip span{position:relative;z-index:1;font-size:13px}
+.chip:hover:not(:disabled){transform:translateY(-4px) scale(1.05);filter:brightness(1.12)}
+.chip.chip-500:hover:not(:disabled){transform:translateY(-4px) scale(1.05);filter:brightness(1.12)}
+.chip:disabled{filter:grayscale(.8);opacity:.32}
+.chip-500{background:#2f68c9}.chip-1000{background:#a82f39}.chip-2500{background:#a66c17}.chip-5000{background:#6735a8}
+.selected-bets{margin-top:13px;border-top:1px solid rgba(255,255,255,.11);padding-top:11px}
+.selected-title{font-size:13px;color:#7f858e;margin-bottom:8px;text-align:center}
+.selected-chips{min-height:58px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.empty-chip-message{color:#555d68;font-size:12px}
+.mini-chip{
+    width:54px;height:54px;padding:0;border-radius:50%;color:#fff;font-size:11px;font-weight:900;
+    border:3px dashed rgba(255,255,255,.85);box-shadow:0 4px 9px rgba(0,0,0,.5),0 0 0 3px rgba(0,0,0,.35) inset;
+    text-shadow:0 1px 2px rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;position:relative;flex:0 0 auto;
+}
+.mini-chip::after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.4);border-radius:50%;pointer-events:none}
+.mini-chip:hover{transform:translateY(-3px) scale(1.05);filter:brightness(1.12)}
+.mini-chip-500{background:#2f68c9}.mini-chip-1000{background:#a82f39}.mini-chip-2500{background:#a66c17}.mini-chip-5000{background:#6735a8}
+
+/* Chip stacking animations */
+.mini-chip{transform-origin:center bottom;will-change:transform,opacity}
+.mini-chip.chip-added{animation:chipStackDrop .48s cubic-bezier(.2,.85,.3,1.35) both}
+.chip.chip-pressed{animation:chipPress .34s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes chipStackDrop{
+    0%{opacity:0;transform:translateY(-34px) scale(.72) rotate(-7deg);filter:brightness(1.5)}
+    55%{opacity:1;transform:translateY(5px) scale(1.08) rotate(2deg)}
+    78%{transform:translateY(-2px) scale(.98) rotate(-1deg)}
+    100%{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:brightness(1)}
+}
+@keyframes chipPress{
+    0%{transform:translateY(0) scale(1)}
+    35%{transform:translateY(-8px) scale(1.1) rotate(-2deg);filter:brightness(1.25)}
+    100%{transform:translateY(0) scale(1) rotate(0);filter:brightness(1)}
+}
+
+/* Result multiplier overlay */
+.result-overlay{
+    position:fixed;inset:0;z-index:9999;pointer-events:none;display:flex;justify-content:center;align-items:flex-start;
+    background:transparent;opacity:1;visibility:hidden
+}
+.result-overlay.show{visibility:visible;animation:resultOverlayDim 1.35s ease forwards}
+.result-overlay-content{position:absolute;top:-180px;left:50%;transform:translateX(-50%);min-width:190px;text-align:center;font-family:'Bungee','Pretendard','Segoe UI',sans-serif;font-weight:900;letter-spacing:1px;filter:none}
+.result-overlay.show .result-overlay-content{animation:resultOverlayDrop 1.35s cubic-bezier(.18,.85,.25,1) forwards}
+.result-overlay-arrow{font-size:74px;line-height:.8;margin-bottom:12px}
+.result-overlay-text{font-size:34px;line-height:1;white-space:nowrap}
+.result-overlay.gain .result-overlay-content,.result-overlay.gain .result-overlay-arrow,.result-overlay.gain .result-overlay-text{color:#39ff88;text-shadow:0 0 12px rgba(57,255,136,.8),0 0 30px rgba(57,255,136,.45)}
+.result-overlay.loss .result-overlay-content,.result-overlay.loss .result-overlay-arrow,.result-overlay.loss .result-overlay-text{color:#ff2d78;text-shadow:0 0 12px rgba(255,45,120,.8),0 0 30px rgba(255,45,120,.45)}
+@keyframes resultOverlayDim{
+    0%{opacity:0;background:rgba(0,0,0,0)}
+    14%{opacity:1;background:rgba(0,0,0,.42)}
+    78%{opacity:1;background:rgba(0,0,0,.42)}
+    100%{opacity:0;background:rgba(0,0,0,0)}
+}
+@keyframes resultOverlayDrop{
+    0%{top:-180px;opacity:0;transform:translateX(-50%) scale(.82)}
+    24%{top:34vh;opacity:1;transform:translateX(-50%) scale(1.05)}
+    48%{top:47vh;opacity:1;transform:translateX(-50%) scale(1)}
+    61%{top:51vh;opacity:1;transform:translateX(-50%) scale(1)}
+    100%{top:112vh;opacity:0;transform:translateX(-50%) scale(.92)}
+}
+
+@media (max-width:1200px){
+    .control-grid{width:calc(100% - 40px);grid-template-columns:minmax(430px,1.15fr) minmax(360px,1fr) minmax(260px,.72fr)}
+    .chip-bar{width:64%}
+    .card-stage{height:410px;min-height:390px}
+    .card{width:220px;height:314px}
+    .card-center-suit{font-size:70px}
+}
+@media (max-width:900px){
+    body{overflow:auto}
+    .game-container{height:auto;min-height:100vh;overflow:visible}
+    .game-content{height:auto}
+    .card-stage{height:380px;min-height:360px}
+    .control-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:12px;width:calc(100% - 30px);padding-bottom:30px}
+    .left-controls{display:contents}
+    .game-actions{grid-column:1;grid-row:auto}
+    .dashboard{grid-column:1;grid-row:auto;height:auto;min-height:86px}
+    .chip-bar{grid-column:1;grid-row:auto;width:100%;min-height:250px}
+    .panel-right{grid-column:1;grid-row:auto;min-height:0}
+}
+@media (max-width:520px){
+    .title-row{height:70px}
+    .brand-logo{font-size:30px}.brand-byline{font-size:14px}.brand{gap:16px}
+    .card-stage{height:330px;min-height:320px}
+    .card{width:190px;height:272px;padding:14px;border-radius:13px}
+    .card-corner{font-size:22px}.card-center-suit{font-size:60px}
+    .control-grid{width:calc(100% - 20px)}
+    .game-actions{grid-template-columns:repeat(2,1fr)}
+    .game-actions .btn-guess{min-height:62px;font-size:15px}
+    .dashboard{height:auto;min-height:86px;padding:10px 6px}
+    .dash-label{font-size:11px}.dash-value{font-size:18px}.dash-divider{height:34px}
+    .chip-tray{gap:9px}.chip{width:60px;height:60px}.chip span{font-size:11px}
+    .chip-bar{padding:13px 10px;width:100%}
+}
+
